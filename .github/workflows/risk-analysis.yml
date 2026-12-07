@@ -1,0 +1,62 @@
+
+name: Infrastructure Risk Intelligence
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  risk-analysis:
+    name: Infrastructure Risk Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-risk.txt
+
+      - name: Setup OPA
+        uses: open-policy-agent/setup-opa@v2
+        with:
+          version: '1.22.4'
+
+      - name: Verify installed tools
+        run: |
+          python --version
+          checkov --version
+          opa version
+
+      - name: Validate OPA policies
+        run: opa check policies/security.rego
+
+      - name: Execute infrastructure risk analysis
+        run: python scripts/risk_engine.py
+
+      - name: Publish risk summary
+        run: python scripts/risk_gate.py --summary-only
+
+      - name: Enforce infrastructure risk gate
+        run: python scripts/risk_gate.py
+
+      - name: Upload security reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: infrastructure-risk-reports
+          path: reports/*.json
+          retention-days: 7
+          if-no-files-found: warn

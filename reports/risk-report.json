@@ -1,15 +1,28 @@
 {
-  "risk_score": 45,
-  "raw_risk_score": 45,
-  "risk_level": "MEDIUM",
-  "total_findings": 9,
+  "risk_score": 70,
+  "raw_risk_score": 70,
+  "risk_level": "HIGH",
+  "total_findings": 10,
   "severity_summary": {
-    "CRITICAL": 0,
+    "CRITICAL": 1,
     "HIGH": 0,
     "MEDIUM": 9,
     "LOW": 0
   },
   "findings": [
+    {
+      "resource": "aws_security_group.web",
+      "severity": "CRITICAL",
+      "messages": [
+        "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+        "CRITICAL: web exposes SSH to the internet"
+      ],
+      "sources": [
+        "Checkov",
+        "OPA"
+      ],
+      "risk_points": 25
+    },
     {
       "resource": "aws_security_group.web",
       "severity": "MEDIUM",

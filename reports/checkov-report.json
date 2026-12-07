@@ -43,7 +43,7 @@
           ],
           [
             16,
-            "    cidr_blocks = [\"10.0.0.0/8\"]\n"
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
           ],
           [
             17,
@@ -77,6 +77,88 @@
         "vulnerability_details": null,
         "connected_node": null,
         "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "bc_check_id": "BC_AWS_NETWORKING_1",
+        "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "ingress/[0]/from_port",
+            "ingress/[0]/to_port",
+            "ingress/[0]/cidr_blocks",
+            "ingress/[0]/ipv6_cidr_blocks"
+          ]
+        },
+        "code_block": [
+          [
+            9,
+            "resource \"aws_security_group\" \"web\" {\n"
+          ],
+          [
+            10,
+            "  name = \"risk-poc-sg\"\n"
+          ],
+          [
+            11,
+            "\n"
+          ],
+          [
+            12,
+            "  ingress {\n"
+          ],
+          [
+            13,
+            "    from_port   = 22\n"
+          ],
+          [
+            14,
+            "    to_port     = 22\n"
+          ],
+          [
+            15,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            16,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            17,
+            "  }\n"
+          ],
+          [
+            18,
+            "}"
+          ]
+        ],
+        "file_path": "\\main.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf",
+        "repo_file_path": "/terraform/main.tf",
+        "file_line_range": [
+          9,
+          18
+        ],
+        "resource": "aws_security_group.web",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
         "details": [],
         "check_len": null,
         "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
@@ -165,9 +247,9 @@
             }
           },
           "evaluated_keys": [
+            "block_public_policy",
             "block_public_acls",
-            "resource_type",
-            "block_public_policy"
+            "resource_type"
           ]
         },
         "code_block": [
@@ -291,7 +373,7 @@
                   {
                     "cidr_blocks": [
                       [
-                        "10.0.0.0/8"
+                        "0.0.0.0/0"
                       ]
                     ],
                     "from_port": [
@@ -314,8 +396,8 @@
             }
           },
           "evaluated_keys": [
-            "resource_type",
-            "networking"
+            "networking",
+            "resource_type"
           ]
         },
         "code_block": [
@@ -349,7 +431,7 @@
           ],
           [
             16,
-            "    cidr_blocks = [\"10.0.0.0/8\"]\n"
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
           ],
           [
             17,
@@ -407,8 +489,8 @@
             }
           },
           "evaluated_keys": [
-            "resource_type",
-            "logging"
+            "logging",
+            "resource_type"
           ]
         },
         "code_block": [
@@ -472,9 +554,9 @@
             }
           },
           "evaluated_keys": [
-            "resource_type",
             "replication_configuration/rules/*/status",
-            "rule/*/status"
+            "rule/*/status",
+            "resource_type"
           ]
         },
         "code_block": [
@@ -538,9 +620,9 @@
             }
           },
           "evaluated_keys": [
+            "versioning/enabled",
             "versioning_configuration/status",
-            "resource_type",
-            "versioning/enabled"
+            "resource_type"
           ]
         },
         "code_block": [
@@ -604,9 +686,9 @@
             }
           },
           "evaluated_keys": [
+            "rule/apply_server_side_encryption_by_default/sse_algorithm",
             "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
-            "resource_type",
-            "rule/apply_server_side_encryption_by_default/sse_algorithm"
+            "resource_type"
           ]
         },
         "code_block": [
@@ -653,11 +735,11 @@
     ]
   },
   "summary": {
-    "passed": 10,
-    "failed": 9,
+    "passed": 9,
+    "failed": 10,
     "skipped": 0,
     "parsing_errors": 0,
     "resource_count": 2,
-    "checkov_version": "3.4.6"
+    "checkov_version": "3.4.14"
   }
 }

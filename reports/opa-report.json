@@ -3,7 +3,9 @@
     {
       "expressions": [
         {
-          "value": [],
+          "value": [
+            "CRITICAL: web exposes SSH to the internet"
+          ],
           "text": "data.security.deny",
           "location": {
             "row": 1,
