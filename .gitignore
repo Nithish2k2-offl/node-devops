@@ -34,12 +34,12 @@ __pycache__/
 .env
 
 
-terraform-input.json
+# terraform-input.json
 opa.exe
 /opa
 
 
-.terraform/
-reports/
-policies/**
-scripts/**
+# .terraform/
+# reports/
+# policies/
+# scripts/
