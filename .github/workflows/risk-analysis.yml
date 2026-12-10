@@ -49,6 +49,11 @@ jobs:
       - name: Publish risk summary
         run: python scripts/risk_gate.py --summary-only
 
+      - name: AI Risk Analysis
+        env: 
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY}}
+        run: python scripts/ai_analyzer.py
+        
       - name: Enforce infrastructure risk gate
         run: python scripts/risk_gate.py
 

@@ -12,7 +12,7 @@ deny contains msg if {
 
     "0.0.0.0/0" in ingress.cidr_blocks[0]
 
-    msg := srintf(
+    msg := sprintf(
         "CRITICAL: %s exposes SSH to the internet",
         [resource.name]
     )

@@ -1,0 +1,89 @@
+{
+    "model": "gemini-3.8-flash",
+    "risk_score": 70,
+    "risk_level": "HIGH",
+    "ai_analysis": {
+        "findings": [
+            {
+                "resource": "aws_security_group.web",
+                "severity": "CRITICAL",
+                "risk_explanation": "Port 22 (SSH) is exposed directly to the public internet (0.0.0.0/0), allowing unrestricted access attempts.",
+                "potential_impact": "Unauthorized brute-force attacks, credential stuffing, and remote host compromise.",
+                "recommended_remediation": "Restrict ingress on port 22 to trusted administrative CIDR blocks or remove SSH exposure entirely in favor of AWS SSM.",
+                "terraform_snippet": "resource \"aws_security_group_rule\" \"ssh_ingress\" { type = \"ingress\" from_port = 22 to_port = 22 protocol = \"tcp\" cidr_blocks = [\"10.0.0.0/16\"] security_group_id = aws_security_group.web.id description = \"SSH access restricted to internal network\" }"
+            },
+            {
+                "resource": "aws_security_group.web",
+                "severity": "MEDIUM",
+                "risk_explanation": "The security group and its rules lack descriptive metadata.",
+                "potential_impact": "Operational ambiguity, increased audit effort, and higher risk of accidental modification.",
+                "recommended_remediation": "Add clear description attributes to the security group and its rules.",
+                "terraform_snippet": "resource \"aws_security_group\" \"web\" { name = \"web\" description = \"Security group for web server instances\" }"
+            },
+            {
+                "resource": "aws_s3_bucket.test",
+                "severity": "MEDIUM",
+                "risk_explanation": "The S3 bucket lacks event notifications to alert on object creation, modification, or deletion.",
+                "potential_impact": "Delays in detecting security anomalies and inability to trigger automated security workflows.",
+                "recommended_remediation": "Configure an S3 bucket notification resource. Context is insufficient for notification target. Note: Cloud costs may apply based on destination event invocations.",
+                "terraform_snippet": "resource \"aws_s3_bucket_notification\" \"test\" { bucket = aws_s3_bucket.test.id }"
+            },
+            {
+                "resource": "aws_s3_bucket.test",
+                "severity": "MEDIUM",
+                "risk_explanation": "The S3 bucket lacks an explicit Public Access Block configuration.",
+                "potential_impact": "Risk of accidental public exposure through bucket policies or access control lists.",
+                "recommended_remediation": "Enable all Public Access Block settings on the bucket.",
+                "terraform_snippet": "resource \"aws_s3_bucket_public_access_block\" \"test\" { bucket = aws_s3_bucket.test.id block_public_acls = true block_public_policy = true ignore_public_acls = true restrict_public_buckets = true }"
+            },
+            {
+                "resource": "aws_s3_bucket.test",
+                "severity": "MEDIUM",
+                "risk_explanation": "The S3 bucket lacks a lifecycle management configuration.",
+                "potential_impact": "Unmanaged object retention leading to unnecessary cloud storage accumulation.",
+                "recommended_remediation": "Define an S3 lifecycle configuration to transition or expire old objects. Note: Early transition or archiving actions may incur operational cloud costs.",
+                "terraform_snippet": "resource \"aws_s3_bucket_lifecycle_configuration\" \"test\" { bucket = aws_s3_bucket.test.id rule { id = \"default-expiration\" status = \"Enabled\" expiration { days = 90 } } }"
+            },
+            {
+                "resource": "aws_security_group.web",
+                "severity": "MEDIUM",
+                "risk_explanation": "The security group is not attached to any network interface or compute resource.",
+                "potential_impact": "Security sprawl, orphaned resources, and audit confusion regarding perimeter enforcement.",
+                "recommended_remediation": "Attach the security group to the relevant resource or delete it. Context is insufficient for target compute resource or ENI.",
+                "terraform_snippet": "resource \"aws_network_interface_sg_attachment\" \"sg_attachment\" { security_group_id = aws_security_group.web.id network_interface_id = \"context_insufficient\" }"
+            },
+            {
+                "resource": "aws_s3_bucket.test",
+                "severity": "MEDIUM",
+                "risk_explanation": "Server access logging is not enabled for the S3 bucket.",
+                "potential_impact": "Inability to audit access patterns or perform forensic investigation during an incident.",
+                "recommended_remediation": "Enable access logging directed to a designated logging bucket. Context is insufficient for destination log bucket. Note: Introduces additional S3 storage costs.",
+                "terraform_snippet": "resource \"aws_s3_bucket_logging\" \"test\" { bucket = aws_s3_bucket.test.id target_bucket = \"context_insufficient_target_bucket\" target_prefix = \"log/\" }"
+            },
+            {
+                "resource": "aws_s3_bucket.test",
+                "severity": "MEDIUM",
+                "risk_explanation": "Cross-region replication is not configured for the bucket.",
+                "potential_impact": "Reduced disaster recovery capability in the event of an AWS regional failure.",
+                "recommended_remediation": "Enable replication configuration to a secondary region. Context is insufficient for destination bucket and IAM role. Note: Introduces data transfer and duplicate storage cloud costs.",
+                "terraform_snippet": "resource \"aws_s3_bucket_replication_configuration\" \"test\" { bucket = aws_s3_bucket.test.id role = \"context_insufficient_role_arn\" rule { id = \"crr\" status = \"Enabled\" destination { bucket = \"context_insufficient_dest_arn\" } } }"
+            },
+            {
+                "resource": "aws_s3_bucket.test",
+                "severity": "MEDIUM",
+                "risk_explanation": "S3 bucket versioning is not enabled.",
+                "potential_impact": "Vulnerability to permanent data loss from accidental deletion or malicious overwrite.",
+                "recommended_remediation": "Enable versioning on the S3 bucket. Note: Storing multiple versions will introduce additional S3 storage costs.",
+                "terraform_snippet": "resource \"aws_s3_bucket_versioning\" \"test\" { bucket = aws_s3_bucket.test.id versioning_configuration { status = \"Enabled\" } }"
+            },
+            {
+                "resource": "aws_s3_bucket.test",
+                "severity": "MEDIUM",
+                "risk_explanation": "The bucket is not configured with AWS KMS default server-side encryption.",
+                "potential_impact": "Data at rest is not protected by customer-managed KMS controls, failing strict compliance requirements.",
+                "recommended_remediation": "Configure default server-side encryption using KMS. Note: Introduces KMS key and cryptographic request cloud costs.",
+                "terraform_snippet": "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"test\" { bucket = aws_s3_bucket.test.id rule { apply_server_side_encryption_by_default { sse_algorithm = \"aws:kms\" } } }"
+            }
+        ]
+    }
+}
