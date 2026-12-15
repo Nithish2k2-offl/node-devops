@@ -2,7 +2,7 @@
 pipeline {
     agent any
     triggers {
-    pollSCM('H/2 * * * *')
+    pollSCM('* * * * *')
 }
 
     options {
@@ -16,9 +16,12 @@ pipeline {
         stage('Checkout Repository') {
             steps {
                 deleteDir()
-                checkout scm 
+                git branch: 'main',
+                poll: true,
+                changelog: true,
+                url: 'https://github.com/Nithish2k2-offl/node-devops'
+                }
             }
-        }
 
         stage('Setup Python') {
             steps {
