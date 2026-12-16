@@ -66,12 +66,6 @@ pipeline {
             }
         }
 
-        stage('Publish Risk Summary') {
-            steps {
-                bat '.venv\\Scripts\\python.exe scripts/risk_gate.py --summary-only'
-            }
-        }
-
         stage('AI Risk Analysis') {
             steps {
                 withCredentials([
