@@ -164,6 +164,1233 @@
         "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
       },
       {
+        "check_id": "CKV_AWS_23",
+        "bc_check_id": "BC_AWS_NETWORKING_31",
+        "check_name": "Ensure every security group and rule has a description",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "ingress/[0]"
+          ]
+        },
+        "code_block": [
+          [
+            1,
+            "resource \"aws_security_group\" \"risk_test\" {\n"
+          ],
+          [
+            2,
+            "  name = \"risk-test-sg\"\n"
+          ],
+          [
+            3,
+            "\n"
+          ],
+          [
+            4,
+            "  ingress {\n"
+          ],
+          [
+            5,
+            "    from_port   = 22\n"
+          ],
+          [
+            6,
+            "    to_port     = 22\n"
+          ],
+          [
+            7,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            8,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            9,
+            "  }\n"
+          ],
+          [
+            10,
+            "\n"
+          ],
+          [
+            11,
+            "  ingress {\n"
+          ],
+          [
+            12,
+            "    from_port   = 3389\n"
+          ],
+          [
+            13,
+            "    to_port     = 3389\n"
+          ],
+          [
+            14,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            15,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            16,
+            "  }\n"
+          ],
+          [
+            17,
+            "\n"
+          ],
+          [
+            18,
+            "  ingress {\n"
+          ],
+          [
+            19,
+            "    from_port   = 3306\n"
+          ],
+          [
+            20,
+            "    to_port     = 3306\n"
+          ],
+          [
+            21,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            22,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            23,
+            "  }\n"
+          ],
+          [
+            24,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          1,
+          24
+        ],
+        "resource": "aws_security_group.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_24",
+        "bc_check_id": "BC_AWS_NETWORKING_1",
+        "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "ingress/[0]/from_port",
+            "ingress/[0]/to_port",
+            "ingress/[0]/cidr_blocks",
+            "ingress/[0]/ipv6_cidr_blocks"
+          ]
+        },
+        "code_block": [
+          [
+            1,
+            "resource \"aws_security_group\" \"risk_test\" {\n"
+          ],
+          [
+            2,
+            "  name = \"risk-test-sg\"\n"
+          ],
+          [
+            3,
+            "\n"
+          ],
+          [
+            4,
+            "  ingress {\n"
+          ],
+          [
+            5,
+            "    from_port   = 22\n"
+          ],
+          [
+            6,
+            "    to_port     = 22\n"
+          ],
+          [
+            7,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            8,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            9,
+            "  }\n"
+          ],
+          [
+            10,
+            "\n"
+          ],
+          [
+            11,
+            "  ingress {\n"
+          ],
+          [
+            12,
+            "    from_port   = 3389\n"
+          ],
+          [
+            13,
+            "    to_port     = 3389\n"
+          ],
+          [
+            14,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            15,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            16,
+            "  }\n"
+          ],
+          [
+            17,
+            "\n"
+          ],
+          [
+            18,
+            "  ingress {\n"
+          ],
+          [
+            19,
+            "    from_port   = 3306\n"
+          ],
+          [
+            20,
+            "    to_port     = 3306\n"
+          ],
+          [
+            21,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            22,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            23,
+            "  }\n"
+          ],
+          [
+            24,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          1,
+          24
+        ],
+        "resource": "aws_security_group.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_25",
+        "bc_check_id": "BC_AWS_NETWORKING_2",
+        "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "ingress/[1]/from_port",
+            "ingress/[1]/to_port",
+            "ingress/[1]/cidr_blocks",
+            "ingress/[1]/ipv6_cidr_blocks"
+          ]
+        },
+        "code_block": [
+          [
+            1,
+            "resource \"aws_security_group\" \"risk_test\" {\n"
+          ],
+          [
+            2,
+            "  name = \"risk-test-sg\"\n"
+          ],
+          [
+            3,
+            "\n"
+          ],
+          [
+            4,
+            "  ingress {\n"
+          ],
+          [
+            5,
+            "    from_port   = 22\n"
+          ],
+          [
+            6,
+            "    to_port     = 22\n"
+          ],
+          [
+            7,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            8,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            9,
+            "  }\n"
+          ],
+          [
+            10,
+            "\n"
+          ],
+          [
+            11,
+            "  ingress {\n"
+          ],
+          [
+            12,
+            "    from_port   = 3389\n"
+          ],
+          [
+            13,
+            "    to_port     = 3389\n"
+          ],
+          [
+            14,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            15,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            16,
+            "  }\n"
+          ],
+          [
+            17,
+            "\n"
+          ],
+          [
+            18,
+            "  ingress {\n"
+          ],
+          [
+            19,
+            "    from_port   = 3306\n"
+          ],
+          [
+            20,
+            "    to_port     = 3306\n"
+          ],
+          [
+            21,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            22,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            23,
+            "  }\n"
+          ],
+          [
+            24,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          1,
+          24
+        ],
+        "resource": "aws_security_group.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_3",
+        "bc_check_id": "BC_AWS_GENERAL_3",
+        "check_name": "Ensure all data stored in the EBS is securely encrypted",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "encrypted"
+          ]
+        },
+        "code_block": [
+          [
+            26,
+            "resource \"aws_ebs_volume\" \"risk_test\" {\n"
+          ],
+          [
+            27,
+            "  availability_zone = \"us-east-1a\"\n"
+          ],
+          [
+            28,
+            "  size              = 10\n"
+          ],
+          [
+            29,
+            "  encrypted         = false\n"
+          ],
+          [
+            30,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          26,
+          30
+        ],
+        "resource": "aws_ebs_volume.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.EBSEncryption",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-3-encrypt-ebs-volume",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_189",
+        "bc_check_id": "BC_AWS_GENERAL_109",
+        "check_name": "Ensure EBS Volume is encrypted by KMS using a customer managed Key (CMK)",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "kms_key_id"
+          ]
+        },
+        "code_block": [
+          [
+            26,
+            "resource \"aws_ebs_volume\" \"risk_test\" {\n"
+          ],
+          [
+            27,
+            "  availability_zone = \"us-east-1a\"\n"
+          ],
+          [
+            28,
+            "  size              = 10\n"
+          ],
+          [
+            29,
+            "  encrypted         = false\n"
+          ],
+          [
+            30,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          26,
+          30
+        ],
+        "resource": "aws_ebs_volume.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.EBSVolumeEncryptedWithCMK",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-109",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_62",
+        "bc_check_id": "BC_AWS_IAM_47",
+        "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "policy",
+            "inline_policy"
+          ]
+        },
+        "code_block": [
+          [
+            44,
+            "resource \"aws_iam_policy\" \"excessive_permissions\" {\n"
+          ],
+          [
+            45,
+            "  name = \"risk-test-admin\"\n"
+          ],
+          [
+            46,
+            "\n"
+          ],
+          [
+            47,
+            "  policy = jsonencode({\n"
+          ],
+          [
+            48,
+            "    Version = \"2012-10-17\"\n"
+          ],
+          [
+            49,
+            "    Statement = [{\n"
+          ],
+          [
+            50,
+            "      Effect   = \"Allow\"\n"
+          ],
+          [
+            51,
+            "      Action   = \"*\"\n"
+          ],
+          [
+            52,
+            "      Resource = \"*\"\n"
+          ],
+          [
+            53,
+            "    }]\n"
+          ],
+          [
+            54,
+            "  })\n"
+          ],
+          [
+            55,
+            "}"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          44,
+          55
+        ],
+        "resource": "aws_iam_policy.excessive_permissions",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-45",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_287",
+        "bc_check_id": "BC_AWS_IAM_82",
+        "check_name": "Ensure IAM policies does not allow credentials exposure",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "policy/Statement/[0]/Action"
+          ]
+        },
+        "code_block": [
+          [
+            44,
+            "resource \"aws_iam_policy\" \"excessive_permissions\" {\n"
+          ],
+          [
+            45,
+            "  name = \"risk-test-admin\"\n"
+          ],
+          [
+            46,
+            "\n"
+          ],
+          [
+            47,
+            "  policy = jsonencode({\n"
+          ],
+          [
+            48,
+            "    Version = \"2012-10-17\"\n"
+          ],
+          [
+            49,
+            "    Statement = [{\n"
+          ],
+          [
+            50,
+            "      Effect   = \"Allow\"\n"
+          ],
+          [
+            51,
+            "      Action   = \"*\"\n"
+          ],
+          [
+            52,
+            "      Resource = \"*\"\n"
+          ],
+          [
+            53,
+            "    }]\n"
+          ],
+          [
+            54,
+            "  })\n"
+          ],
+          [
+            55,
+            "}"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          44,
+          55
+        ],
+        "resource": "aws_iam_policy.excessive_permissions",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-287",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_288",
+        "bc_check_id": "BC_AWS_IAM_83",
+        "check_name": "Ensure IAM policies does not allow data exfiltration",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "policy/Statement/[0]/Action"
+          ]
+        },
+        "code_block": [
+          [
+            44,
+            "resource \"aws_iam_policy\" \"excessive_permissions\" {\n"
+          ],
+          [
+            45,
+            "  name = \"risk-test-admin\"\n"
+          ],
+          [
+            46,
+            "\n"
+          ],
+          [
+            47,
+            "  policy = jsonencode({\n"
+          ],
+          [
+            48,
+            "    Version = \"2012-10-17\"\n"
+          ],
+          [
+            49,
+            "    Statement = [{\n"
+          ],
+          [
+            50,
+            "      Effect   = \"Allow\"\n"
+          ],
+          [
+            51,
+            "      Action   = \"*\"\n"
+          ],
+          [
+            52,
+            "      Resource = \"*\"\n"
+          ],
+          [
+            53,
+            "    }]\n"
+          ],
+          [
+            54,
+            "  })\n"
+          ],
+          [
+            55,
+            "}"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          44,
+          55
+        ],
+        "resource": "aws_iam_policy.excessive_permissions",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-288",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_289",
+        "bc_check_id": "BC_AWS_IAM_84",
+        "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "policy/Statement/[0]/Action"
+          ]
+        },
+        "code_block": [
+          [
+            44,
+            "resource \"aws_iam_policy\" \"excessive_permissions\" {\n"
+          ],
+          [
+            45,
+            "  name = \"risk-test-admin\"\n"
+          ],
+          [
+            46,
+            "\n"
+          ],
+          [
+            47,
+            "  policy = jsonencode({\n"
+          ],
+          [
+            48,
+            "    Version = \"2012-10-17\"\n"
+          ],
+          [
+            49,
+            "    Statement = [{\n"
+          ],
+          [
+            50,
+            "      Effect   = \"Allow\"\n"
+          ],
+          [
+            51,
+            "      Action   = \"*\"\n"
+          ],
+          [
+            52,
+            "      Resource = \"*\"\n"
+          ],
+          [
+            53,
+            "    }]\n"
+          ],
+          [
+            54,
+            "  })\n"
+          ],
+          [
+            55,
+            "}"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          44,
+          55
+        ],
+        "resource": "aws_iam_policy.excessive_permissions",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-289",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_286",
+        "bc_check_id": "BC_AWS_IAM_81",
+        "check_name": "Ensure IAM policies does not allow privilege escalation",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "policy/Statement/[0]/Action"
+          ]
+        },
+        "code_block": [
+          [
+            44,
+            "resource \"aws_iam_policy\" \"excessive_permissions\" {\n"
+          ],
+          [
+            45,
+            "  name = \"risk-test-admin\"\n"
+          ],
+          [
+            46,
+            "\n"
+          ],
+          [
+            47,
+            "  policy = jsonencode({\n"
+          ],
+          [
+            48,
+            "    Version = \"2012-10-17\"\n"
+          ],
+          [
+            49,
+            "    Statement = [{\n"
+          ],
+          [
+            50,
+            "      Effect   = \"Allow\"\n"
+          ],
+          [
+            51,
+            "      Action   = \"*\"\n"
+          ],
+          [
+            52,
+            "      Resource = \"*\"\n"
+          ],
+          [
+            53,
+            "    }]\n"
+          ],
+          [
+            54,
+            "  })\n"
+          ],
+          [
+            55,
+            "}"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          44,
+          55
+        ],
+        "resource": "aws_iam_policy.excessive_permissions",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-286",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_63",
+        "bc_check_id": "BC_AWS_IAM_48",
+        "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "policy",
+            "inline_policy"
+          ]
+        },
+        "code_block": [
+          [
+            44,
+            "resource \"aws_iam_policy\" \"excessive_permissions\" {\n"
+          ],
+          [
+            45,
+            "  name = \"risk-test-admin\"\n"
+          ],
+          [
+            46,
+            "\n"
+          ],
+          [
+            47,
+            "  policy = jsonencode({\n"
+          ],
+          [
+            48,
+            "    Version = \"2012-10-17\"\n"
+          ],
+          [
+            49,
+            "    Statement = [{\n"
+          ],
+          [
+            50,
+            "      Effect   = \"Allow\"\n"
+          ],
+          [
+            51,
+            "      Action   = \"*\"\n"
+          ],
+          [
+            52,
+            "      Resource = \"*\"\n"
+          ],
+          [
+            53,
+            "    }]\n"
+          ],
+          [
+            54,
+            "  })\n"
+          ],
+          [
+            55,
+            "}"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          44,
+          55
+        ],
+        "resource": "aws_iam_policy.excessive_permissions",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.IAMStarActionPolicyDocument",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-48",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_355",
+        "bc_check_id": "BC_AWS_IAM_88",
+        "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "policy/Statement/[0]/Action"
+          ]
+        },
+        "code_block": [
+          [
+            44,
+            "resource \"aws_iam_policy\" \"excessive_permissions\" {\n"
+          ],
+          [
+            45,
+            "  name = \"risk-test-admin\"\n"
+          ],
+          [
+            46,
+            "\n"
+          ],
+          [
+            47,
+            "  policy = jsonencode({\n"
+          ],
+          [
+            48,
+            "    Version = \"2012-10-17\"\n"
+          ],
+          [
+            49,
+            "    Statement = [{\n"
+          ],
+          [
+            50,
+            "      Effect   = \"Allow\"\n"
+          ],
+          [
+            51,
+            "      Action   = \"*\"\n"
+          ],
+          [
+            52,
+            "      Resource = \"*\"\n"
+          ],
+          [
+            53,
+            "    }]\n"
+          ],
+          [
+            54,
+            "  })\n"
+          ],
+          [
+            55,
+            "}"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          44,
+          55
+        ],
+        "resource": "aws_iam_policy.excessive_permissions",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-355",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_290",
+        "bc_check_id": "BC_AWS_IAM_85",
+        "check_name": "Ensure IAM policies does not allow write access without constraints",
+        "check_result": {
+          "result": "FAILED",
+          "evaluated_keys": [
+            "policy/Statement/[0]/Action"
+          ]
+        },
+        "code_block": [
+          [
+            44,
+            "resource \"aws_iam_policy\" \"excessive_permissions\" {\n"
+          ],
+          [
+            45,
+            "  name = \"risk-test-admin\"\n"
+          ],
+          [
+            46,
+            "\n"
+          ],
+          [
+            47,
+            "  policy = jsonencode({\n"
+          ],
+          [
+            48,
+            "    Version = \"2012-10-17\"\n"
+          ],
+          [
+            49,
+            "    Statement = [{\n"
+          ],
+          [
+            50,
+            "      Effect   = \"Allow\"\n"
+          ],
+          [
+            51,
+            "      Action   = \"*\"\n"
+          ],
+          [
+            52,
+            "      Resource = \"*\"\n"
+          ],
+          [
+            53,
+            "    }]\n"
+          ],
+          [
+            54,
+            "  })\n"
+          ],
+          [
+            55,
+            "}"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          44,
+          55
+        ],
+        "resource": "aws_iam_policy.excessive_permissions",
+        "evaluations": null,
+        "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-290",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
         "check_id": "CKV2_AWS_62",
         "bc_check_id": "BC_AWS_LOGGING_36",
         "check_name": "Ensure S3 buckets should have event notifications enabled",
@@ -228,6 +1455,69 @@
         "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
       },
       {
+        "check_id": "CKV2_AWS_62",
+        "bc_check_id": "BC_AWS_LOGGING_36",
+        "check_name": "Ensure S3 buckets should have event notifications enabled",
+        "check_result": {
+          "result": "FAILED",
+          "entity": {
+            "aws_s3_bucket": {
+              "risk_test": {
+                "__end_line__": 34,
+                "__start_line__": 32,
+                "bucket": [
+                  "risk-poc-vulnerable-test"
+                ],
+                "__address__": "aws_s3_bucket.risk_test"
+              }
+            }
+          },
+          "evaluated_keys": [
+            "resource_type"
+          ]
+        },
+        "code_block": [
+          [
+            32,
+            "resource \"aws_s3_bucket\" \"risk_test\" {\n"
+          ],
+          [
+            33,
+            "  bucket = \"risk-poc-vulnerable-test\"\n"
+          ],
+          [
+            34,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          32,
+          34
+        ],
+        "resource": "aws_s3_bucket.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.common.graph.checks_infra.base_check",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
         "check_id": "CKV2_AWS_6",
         "bc_check_id": "BC_AWS_NETWORKING_52",
         "check_name": "Ensure that S3 bucket has a Public Access block",
@@ -247,9 +1537,9 @@
             }
           },
           "evaluated_keys": [
+            "block_public_policy",
             "block_public_acls",
-            "resource_type",
-            "block_public_policy"
+            "resource_type"
           ]
         },
         "code_block": [
@@ -294,51 +1584,51 @@
         "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
       },
       {
-        "check_id": "CKV2_AWS_61",
-        "bc_check_id": "BC_AWS_LOGGING_35",
-        "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+        "check_id": "CKV2_AWS_6",
+        "bc_check_id": "BC_AWS_NETWORKING_52",
+        "check_name": "Ensure that S3 bucket has a Public Access block",
         "check_result": {
           "result": "FAILED",
           "entity": {
             "aws_s3_bucket": {
-              "test": {
-                "__end_line__": 7,
-                "__start_line__": 5,
+              "risk_test": {
+                "__end_line__": 34,
+                "__start_line__": 32,
                 "bucket": [
-                  "risk-poc-demo-bucket"
+                  "risk-poc-vulnerable-test"
                 ],
-                "__address__": "aws_s3_bucket.test",
-                "__provider_address__": "aws.default"
+                "__address__": "aws_s3_bucket.risk_test"
               }
             }
           },
           "evaluated_keys": [
-            "lifecycle_rule",
+            "block_public_policy",
+            "block_public_acls",
             "resource_type"
           ]
         },
         "code_block": [
           [
-            5,
-            "resource \"aws_s3_bucket\" \"test\" {\n"
+            32,
+            "resource \"aws_s3_bucket\" \"risk_test\" {\n"
           ],
           [
-            6,
-            "  bucket = \"risk-poc-demo-bucket\"\n"
+            33,
+            "  bucket = \"risk-poc-vulnerable-test\"\n"
           ],
           [
-            7,
+            34,
             "}\n"
           ]
         ],
-        "file_path": "\\main.tf",
-        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf",
-        "repo_file_path": "/terraform/main.tf",
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
         "file_line_range": [
-          5,
-          7
+          32,
+          34
         ],
-        "resource": "aws_s3_bucket.test",
+        "resource": "aws_s3_bucket.risk_test",
         "evaluations": null,
         "check_class": "checkov.common.graph.checks_infra.base_check",
         "fixed_definition": null,
@@ -353,10 +1643,10 @@
         "short_description": null,
         "vulnerability_details": null,
         "connected_node": null,
-        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached",
         "details": [],
         "check_len": null,
-        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
       },
       {
         "check_id": "CKV2_AWS_5",
@@ -470,6 +1760,335 @@
         "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
       },
       {
+        "check_id": "CKV2_AWS_5",
+        "bc_check_id": "BC_AWS_NETWORKING_51",
+        "check_name": "Ensure that Security Groups are attached to another resource",
+        "check_result": {
+          "result": "FAILED",
+          "entity": {
+            "aws_security_group": {
+              "risk_test": {
+                "__end_line__": 24,
+                "__start_line__": 1,
+                "ingress": [
+                  {
+                    "cidr_blocks": [
+                      [
+                        "0.0.0.0/0"
+                      ]
+                    ],
+                    "from_port": [
+                      22
+                    ],
+                    "protocol": [
+                      "tcp"
+                    ],
+                    "to_port": [
+                      22
+                    ]
+                  },
+                  {
+                    "cidr_blocks": [
+                      [
+                        "0.0.0.0/0"
+                      ]
+                    ],
+                    "from_port": [
+                      3389
+                    ],
+                    "protocol": [
+                      "tcp"
+                    ],
+                    "to_port": [
+                      3389
+                    ]
+                  },
+                  {
+                    "cidr_blocks": [
+                      [
+                        "0.0.0.0/0"
+                      ]
+                    ],
+                    "from_port": [
+                      3306
+                    ],
+                    "protocol": [
+                      "tcp"
+                    ],
+                    "to_port": [
+                      3306
+                    ]
+                  }
+                ],
+                "name": [
+                  "risk-test-sg"
+                ],
+                "__address__": "aws_security_group.risk_test"
+              }
+            }
+          },
+          "evaluated_keys": [
+            "networking",
+            "resource_type"
+          ]
+        },
+        "code_block": [
+          [
+            1,
+            "resource \"aws_security_group\" \"risk_test\" {\n"
+          ],
+          [
+            2,
+            "  name = \"risk-test-sg\"\n"
+          ],
+          [
+            3,
+            "\n"
+          ],
+          [
+            4,
+            "  ingress {\n"
+          ],
+          [
+            5,
+            "    from_port   = 22\n"
+          ],
+          [
+            6,
+            "    to_port     = 22\n"
+          ],
+          [
+            7,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            8,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            9,
+            "  }\n"
+          ],
+          [
+            10,
+            "\n"
+          ],
+          [
+            11,
+            "  ingress {\n"
+          ],
+          [
+            12,
+            "    from_port   = 3389\n"
+          ],
+          [
+            13,
+            "    to_port     = 3389\n"
+          ],
+          [
+            14,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            15,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            16,
+            "  }\n"
+          ],
+          [
+            17,
+            "\n"
+          ],
+          [
+            18,
+            "  ingress {\n"
+          ],
+          [
+            19,
+            "    from_port   = 3306\n"
+          ],
+          [
+            20,
+            "    to_port     = 3306\n"
+          ],
+          [
+            21,
+            "    protocol    = \"tcp\"\n"
+          ],
+          [
+            22,
+            "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+          ],
+          [
+            23,
+            "  }\n"
+          ],
+          [
+            24,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          1,
+          24
+        ],
+        "resource": "aws_security_group.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.common.graph.checks_infra.base_check",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV_AWS_145",
+        "bc_check_id": "BC_AWS_GENERAL_56",
+        "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+        "check_result": {
+          "result": "FAILED",
+          "entity": {
+            "aws_s3_bucket": {
+              "test": {
+                "__end_line__": 7,
+                "__start_line__": 5,
+                "bucket": [
+                  "risk-poc-demo-bucket"
+                ],
+                "__address__": "aws_s3_bucket.test",
+                "__provider_address__": "aws.default"
+              }
+            }
+          },
+          "evaluated_keys": [
+            "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+            "rule/apply_server_side_encryption_by_default/sse_algorithm",
+            "resource_type"
+          ]
+        },
+        "code_block": [
+          [
+            5,
+            "resource \"aws_s3_bucket\" \"test\" {\n"
+          ],
+          [
+            6,
+            "  bucket = \"risk-poc-demo-bucket\"\n"
+          ],
+          [
+            7,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\main.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf",
+        "repo_file_path": "/terraform/main.tf",
+        "file_line_range": [
+          5,
+          7
+        ],
+        "resource": "aws_s3_bucket.test",
+        "evaluations": null,
+        "check_class": "checkov.common.graph.checks_infra.base_check",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
+      },
+      {
+        "check_id": "CKV_AWS_145",
+        "bc_check_id": "BC_AWS_GENERAL_56",
+        "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+        "check_result": {
+          "result": "FAILED",
+          "entity": {
+            "aws_s3_bucket": {
+              "risk_test": {
+                "__end_line__": 34,
+                "__start_line__": 32,
+                "bucket": [
+                  "risk-poc-vulnerable-test"
+                ],
+                "__address__": "aws_s3_bucket.risk_test"
+              }
+            }
+          },
+          "evaluated_keys": [
+            "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+            "rule/apply_server_side_encryption_by_default/sse_algorithm",
+            "resource_type"
+          ]
+        },
+        "code_block": [
+          [
+            32,
+            "resource \"aws_s3_bucket\" \"risk_test\" {\n"
+          ],
+          [
+            33,
+            "  bucket = \"risk-poc-vulnerable-test\"\n"
+          ],
+          [
+            34,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          32,
+          34
+        ],
+        "resource": "aws_s3_bucket.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.common.graph.checks_infra.base_check",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
         "check_id": "CKV_AWS_18",
         "bc_check_id": "BC_AWS_S3_13",
         "check_name": "Ensure the S3 bucket has access logging enabled",
@@ -535,6 +2154,70 @@
         "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
       },
       {
+        "check_id": "CKV_AWS_18",
+        "bc_check_id": "BC_AWS_S3_13",
+        "check_name": "Ensure the S3 bucket has access logging enabled",
+        "check_result": {
+          "result": "FAILED",
+          "entity": {
+            "aws_s3_bucket": {
+              "risk_test": {
+                "__end_line__": 34,
+                "__start_line__": 32,
+                "bucket": [
+                  "risk-poc-vulnerable-test"
+                ],
+                "__address__": "aws_s3_bucket.risk_test"
+              }
+            }
+          },
+          "evaluated_keys": [
+            "logging",
+            "resource_type"
+          ]
+        },
+        "code_block": [
+          [
+            32,
+            "resource \"aws_s3_bucket\" \"risk_test\" {\n"
+          ],
+          [
+            33,
+            "  bucket = \"risk-poc-vulnerable-test\"\n"
+          ],
+          [
+            34,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          32,
+          34
+        ],
+        "resource": "aws_s3_bucket.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.common.graph.checks_infra.base_check",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
         "check_id": "CKV_AWS_144",
         "bc_check_id": "BC_AWS_GENERAL_72",
         "check_name": "Ensure that S3 bucket has cross-region replication enabled",
@@ -554,9 +2237,9 @@
             }
           },
           "evaluated_keys": [
+            "replication_configuration/rules/*/status",
             "rule/*/status",
-            "resource_type",
-            "replication_configuration/rules/*/status"
+            "resource_type"
           ]
         },
         "code_block": [
@@ -601,6 +2284,200 @@
         "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
       },
       {
+        "check_id": "CKV_AWS_144",
+        "bc_check_id": "BC_AWS_GENERAL_72",
+        "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+        "check_result": {
+          "result": "FAILED",
+          "entity": {
+            "aws_s3_bucket": {
+              "risk_test": {
+                "__end_line__": 34,
+                "__start_line__": 32,
+                "bucket": [
+                  "risk-poc-vulnerable-test"
+                ],
+                "__address__": "aws_s3_bucket.risk_test"
+              }
+            }
+          },
+          "evaluated_keys": [
+            "replication_configuration/rules/*/status",
+            "rule/*/status",
+            "resource_type"
+          ]
+        },
+        "code_block": [
+          [
+            32,
+            "resource \"aws_s3_bucket\" \"risk_test\" {\n"
+          ],
+          [
+            33,
+            "  bucket = \"risk-poc-vulnerable-test\"\n"
+          ],
+          [
+            34,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          32,
+          34
+        ],
+        "resource": "aws_s3_bucket.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.common.graph.checks_infra.base_check",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV2_AWS_61",
+        "bc_check_id": "BC_AWS_LOGGING_35",
+        "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+        "check_result": {
+          "result": "FAILED",
+          "entity": {
+            "aws_s3_bucket": {
+              "test": {
+                "__end_line__": 7,
+                "__start_line__": 5,
+                "bucket": [
+                  "risk-poc-demo-bucket"
+                ],
+                "__address__": "aws_s3_bucket.test",
+                "__provider_address__": "aws.default"
+              }
+            }
+          },
+          "evaluated_keys": [
+            "lifecycle_rule",
+            "resource_type"
+          ]
+        },
+        "code_block": [
+          [
+            5,
+            "resource \"aws_s3_bucket\" \"test\" {\n"
+          ],
+          [
+            6,
+            "  bucket = \"risk-poc-demo-bucket\"\n"
+          ],
+          [
+            7,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\main.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf",
+        "repo_file_path": "/terraform/main.tf",
+        "file_line_range": [
+          5,
+          7
+        ],
+        "resource": "aws_s3_bucket.test",
+        "evaluations": null,
+        "check_class": "checkov.common.graph.checks_infra.base_check",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
+      },
+      {
+        "check_id": "CKV2_AWS_61",
+        "bc_check_id": "BC_AWS_LOGGING_35",
+        "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+        "check_result": {
+          "result": "FAILED",
+          "entity": {
+            "aws_s3_bucket": {
+              "risk_test": {
+                "__end_line__": 34,
+                "__start_line__": 32,
+                "bucket": [
+                  "risk-poc-vulnerable-test"
+                ],
+                "__address__": "aws_s3_bucket.risk_test"
+              }
+            }
+          },
+          "evaluated_keys": [
+            "lifecycle_rule",
+            "resource_type"
+          ]
+        },
+        "code_block": [
+          [
+            32,
+            "resource \"aws_s3_bucket\" \"risk_test\" {\n"
+          ],
+          [
+            33,
+            "  bucket = \"risk-poc-vulnerable-test\"\n"
+          ],
+          [
+            34,
+            "}\n"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          32,
+          34
+        ],
+        "resource": "aws_s3_bucket.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.common.graph.checks_infra.base_check",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": null,
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
         "check_id": "CKV_AWS_21",
         "bc_check_id": "BC_AWS_S3_16",
         "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
@@ -620,9 +2497,9 @@
             }
           },
           "evaluated_keys": [
+            "versioning_configuration/status",
             "versioning/enabled",
-            "resource_type",
-            "versioning_configuration/status"
+            "resource_type"
           ]
         },
         "code_block": [
@@ -667,52 +2544,205 @@
         "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
       },
       {
-        "check_id": "CKV_AWS_145",
-        "bc_check_id": "BC_AWS_GENERAL_56",
-        "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+        "check_id": "CKV_AWS_21",
+        "bc_check_id": "BC_AWS_S3_16",
+        "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
         "check_result": {
           "result": "FAILED",
           "entity": {
             "aws_s3_bucket": {
-              "test": {
-                "__end_line__": 7,
-                "__start_line__": 5,
+              "risk_test": {
+                "__end_line__": 34,
+                "__start_line__": 32,
                 "bucket": [
-                  "risk-poc-demo-bucket"
+                  "risk-poc-vulnerable-test"
                 ],
-                "__address__": "aws_s3_bucket.test",
-                "__provider_address__": "aws.default"
+                "__address__": "aws_s3_bucket.risk_test"
               }
             }
           },
           "evaluated_keys": [
-            "resource_type",
-            "rule/apply_server_side_encryption_by_default/sse_algorithm",
-            "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm"
+            "versioning_configuration/status",
+            "versioning/enabled",
+            "resource_type"
           ]
         },
         "code_block": [
           [
-            5,
-            "resource \"aws_s3_bucket\" \"test\" {\n"
+            32,
+            "resource \"aws_s3_bucket\" \"risk_test\" {\n"
           ],
           [
-            6,
-            "  bucket = \"risk-poc-demo-bucket\"\n"
+            33,
+            "  bucket = \"risk-poc-vulnerable-test\"\n"
           ],
           [
-            7,
+            34,
             "}\n"
           ]
         ],
-        "file_path": "\\main.tf",
-        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf",
-        "repo_file_path": "/terraform/main.tf",
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
         "file_line_range": [
-          5,
-          7
+          32,
+          34
         ],
-        "resource": "aws_s3_bucket.test",
+        "resource": "aws_s3_bucket.risk_test",
+        "evaluations": null,
+        "check_class": "checkov.common.graph.checks_infra.base_check",
+        "fixed_definition": null,
+        "entity_tags": null,
+        "caller_file_path": null,
+        "caller_file_line_range": null,
+        "resource_address": null,
+        "severity": null,
+        "bc_category": null,
+        "benchmarks": null,
+        "description": null,
+        "short_description": null,
+        "vulnerability_details": null,
+        "connected_node": {
+          "code_block": [
+            [
+              36,
+              "resource \"aws_s3_bucket_versioning\" \"risk_test\" {\n"
+            ],
+            [
+              37,
+              "  bucket = aws_s3_bucket.risk_test.id\n"
+            ],
+            [
+              38,
+              "\n"
+            ],
+            [
+              39,
+              "  versioning_configuration {\n"
+            ],
+            [
+              40,
+              "    status = \"Suspended\"\n"
+            ],
+            [
+              41,
+              "  }\n"
+            ],
+            [
+              42,
+              "}\n"
+            ]
+          ],
+          "file_path": "\\risk.tf",
+          "file_line_range": [
+            36,
+            42
+          ],
+          "resource": "aws_s3_bucket_versioning.risk_test",
+          "entity_tags": {},
+          "evaluations": null,
+          "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+          "resource_address": null
+        },
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning",
+        "details": [],
+        "check_len": null,
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
+      },
+      {
+        "check_id": "CKV2_AWS_40",
+        "bc_check_id": "BC_AWS_IAM_73",
+        "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+        "check_result": {
+          "result": "FAILED",
+          "entity": {
+            "aws_iam_policy": {
+              "excessive_permissions": {
+                "__end_line__": 55,
+                "__start_line__": 44,
+                "name": [
+                  "risk-test-admin"
+                ],
+                "policy": [
+                  {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                      {
+                        "Effect": "Allow",
+                        "Action": "*",
+                        "Resource": "*"
+                      }
+                    ]
+                  }
+                ],
+                "__address__": "aws_iam_policy.excessive_permissions"
+              }
+            }
+          },
+          "evaluated_keys": [
+            "policy/Statement[?(@/Effect == Allow)]/Action[*]",
+            "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]",
+            "statement[?(@/effect == Allow)]/actions[*]"
+          ]
+        },
+        "code_block": [
+          [
+            44,
+            "resource \"aws_iam_policy\" \"excessive_permissions\" {\n"
+          ],
+          [
+            45,
+            "  name = \"risk-test-admin\"\n"
+          ],
+          [
+            46,
+            "\n"
+          ],
+          [
+            47,
+            "  policy = jsonencode({\n"
+          ],
+          [
+            48,
+            "    Version = \"2012-10-17\"\n"
+          ],
+          [
+            49,
+            "    Statement = [{\n"
+          ],
+          [
+            50,
+            "      Effect   = \"Allow\"\n"
+          ],
+          [
+            51,
+            "      Action   = \"*\"\n"
+          ],
+          [
+            52,
+            "      Resource = \"*\"\n"
+          ],
+          [
+            53,
+            "    }]\n"
+          ],
+          [
+            54,
+            "  })\n"
+          ],
+          [
+            55,
+            "}"
+          ]
+        ],
+        "file_path": "\\risk.tf",
+        "file_abs_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf",
+        "repo_file_path": "/terraform/risk.tf",
+        "file_line_range": [
+          44,
+          55
+        ],
+        "resource": "aws_iam_policy.excessive_permissions",
         "evaluations": null,
         "check_class": "checkov.common.graph.checks_infra.base_check",
         "fixed_definition": null,
@@ -727,19 +2757,19 @@
         "short_description": null,
         "vulnerability_details": null,
         "connected_node": null,
-        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-40",
         "details": [],
         "check_len": null,
-        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\main.tf"
+        "definition_context_file_path": "C:\\Users\\nithishkumar.s\\Desktop\\devops training\\myworks\\Docker\\node-app\\terraform\\risk.tf"
       }
     ]
   },
   "summary": {
-    "passed": 9,
-    "failed": 10,
+    "passed": 17,
+    "failed": 32,
     "skipped": 0,
     "parsing_errors": 0,
-    "resource_count": 2,
+    "resource_count": 7,
     "checkov_version": "3.4.14"
   }
 }

@@ -39,6 +39,127 @@
         "__start_line__": 9,
         "__end_line__": 18
       }
+    },
+    {
+      "type": "aws_security_group",
+      "name": "risk_test",
+      "config": {
+        "name": [
+          "risk-test-sg"
+        ],
+        "ingress": [
+          {
+            "from_port": [
+              22
+            ],
+            "to_port": [
+              22
+            ],
+            "protocol": [
+              "tcp"
+            ],
+            "cidr_blocks": [
+              [
+                "0.0.0.0/0"
+              ]
+            ]
+          },
+          {
+            "from_port": [
+              3389
+            ],
+            "to_port": [
+              3389
+            ],
+            "protocol": [
+              "tcp"
+            ],
+            "cidr_blocks": [
+              [
+                "0.0.0.0/0"
+              ]
+            ]
+          },
+          {
+            "from_port": [
+              3306
+            ],
+            "to_port": [
+              3306
+            ],
+            "protocol": [
+              "tcp"
+            ],
+            "cidr_blocks": [
+              [
+                "0.0.0.0/0"
+              ]
+            ]
+          }
+        ],
+        "__start_line__": 1,
+        "__end_line__": 24
+      }
+    },
+    {
+      "type": "aws_ebs_volume",
+      "name": "risk_test",
+      "config": {
+        "availability_zone": [
+          "us-east-1a"
+        ],
+        "size": [
+          10
+        ],
+        "encrypted": [
+          false
+        ],
+        "__start_line__": 26,
+        "__end_line__": 30
+      }
+    },
+    {
+      "type": "aws_s3_bucket",
+      "name": "risk_test",
+      "config": {
+        "bucket": [
+          "risk-poc-vulnerable-test"
+        ],
+        "__start_line__": 32,
+        "__end_line__": 34
+      }
+    },
+    {
+      "type": "aws_s3_bucket_versioning",
+      "name": "risk_test",
+      "config": {
+        "bucket": [
+          "${aws_s3_bucket.risk_test.id}"
+        ],
+        "versioning_configuration": [
+          {
+            "status": [
+              "Suspended"
+            ]
+          }
+        ],
+        "__start_line__": 36,
+        "__end_line__": 42
+      }
+    },
+    {
+      "type": "aws_iam_policy",
+      "name": "excessive_permissions",
+      "config": {
+        "name": [
+          "risk-test-admin"
+        ],
+        "policy": [
+          "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Action': '*', 'Resource': '*'}]})}"
+        ],
+        "__start_line__": 44,
+        "__end_line__": 55
+      }
     }
   ]
 }

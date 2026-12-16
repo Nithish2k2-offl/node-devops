@@ -1,6 +1,7 @@
 
 import json
 import re
+import hcl2
 import shutil
 import subprocess
 import sys
@@ -19,9 +20,58 @@ WEIGHTS = {
 
 # Local severity mapping for checks without severity metadata
 CHECKOV_SEVERITY = {
-    "CKV_AWS_24": "CRITICAL",
-    "CKV_AWS_25": "HIGH"
+    # CRITICAL
+    "CKV_AWS_24": "CRITICAL",  # Public SSH
+    "CKV_AWS_25": "CRITICAL",  # Public RDP
+
+    # HIGH
+    "CKV_AWS_3": "HIGH",      # EBS encryption
+    "CKV_AWS_16": "HIGH",     # RDS encryption
+    "CKV_AWS_17": "HIGH",     # Public RDS
+    "CKV_AWS_19": "HIGH",     # S3 encryption
+    "CKV_AWS_20": "HIGH",     # Public S3 ACL
+    "CKV_AWS_35": "HIGH",     # CloudTrail encryption
+    "CKV_AWS_251": "HIGH",    # CloudTrail logging
+    "CKV2_AWS_6": "HIGH",     # S3 public access block
+
+    # MEDIUM
+    "CKV_AWS_18": "MEDIUM",   # S3 access logging
+    "CKV_AWS_21": "MEDIUM",   # S3 versioning
+    "CKV_AWS_36": "MEDIUM",   # CloudTrail validation
+    "CKV_AWS_133": "MEDIUM",  # RDS backup policy
+
+    # LOW
+    "CKV_AWS_23": "LOW",      # Security group descriptions
 }
+
+CHECKOV_RISK_KEYS = {
+    "CKV_AWS_24": "PUBLIC_SSH",
+    "CKV_AWS_25": "PUBLIC_RDP",
+    "CKV_AWS_3": "EBS_ENCRYPTION",
+    "CKV_AWS_16": "RDS_ENCRYPTION",
+    "CKV_AWS_17": "PUBLIC_RDS",
+    "CKV_AWS_20": "PUBLIC_S3",
+    "CKV_AWS_251": "CLOUDTRAIL_LOGGING",
+    "CKV_AWS_21": "S3_VERSIONING",
+}
+
+OPA_RISK_KEYS = {
+    "exposes ssh": "PUBLIC_SSH",
+    "exposes rdp": "PUBLIC_RDP",
+    "ebs encryption disabled": "EBS_ENCRYPTION",
+    "rds encryption disabled": "RDS_ENCRYPTION",
+    "publicly accessible rds": "PUBLIC_RDS",
+    "public s3 bucket acl": "PUBLIC_S3",
+    "cloudtrail logging disabled": "CLOUDTRAIL_LOGGING",
+    "s3 versioning disabled": "S3_VERSIONING",
+}
+
+def get_opa_risk_key(message):
+    for pattern, key in OPA_RISK_KEYS.items():
+        if pattern in message.lower():
+            return key
+
+    return message
 
 findings = {}
 
@@ -86,11 +136,53 @@ def add_finding(key, resource, severity, message, source):
 ####################################
 # STEP 1: REFRESH TERRAFORM JSON
 
-subprocess.run(
-    [sys.executable, str(ROOT / "scripts/terraform_to_json.py")],
-    cwd=ROOT,
-    check=True
+def normalize(value):
+    if isinstance(value, str):
+        if value.startswith('"') and value.endswith('"'):
+            try:
+                return json.loads(value)
+            except json.JSONDecodeError:
+                return value
+        return value
+
+    if isinstance(value, list):
+        return [normalize(item) for item in value]
+
+    if isinstance(value, dict):
+        return {
+            normalize(key): normalize(val)
+            for key, val in value.items()
+            if key != "__is_block__"
+        }
+
+    return value
+
+resources = []
+
+for file in (ROOT / "terraform").rglob("*.tf"):
+    with file.open(encoding="utf-8") as f:
+        config = normalize(hcl2.load(f))
+
+    for block in config.get("resource", []):
+        for resource_type, instances in block.items():
+            for name, settings in instances.items():
+                resources.append({
+                    "type": resource_type,
+                    "name": name,
+                    "config": settings
+                })
+
+if not resources:
+    raise RuntimeError("No Terraform resources found.")
+
+output = ROOT / "reports" / "terraform-input.json"
+
+output.write_text(
+    json.dumps({"resources": resources}, indent=2),
+    encoding="utf-8"
 )
+
+print(f"Converted {len(resources)} Terraform resources.")
 
 #####################################
 # STEP 2: RUN CHECKOV
@@ -145,10 +237,8 @@ for report in reports:
         )
 
         # Map known equivalent SSH checks to a shared key
-        if check_id == "CKV_AWS_24":
-            key = f"PUBLIC_SSH:{resource}"
-        else:
-            key = f"{check_id}:{resource}"
+        risk_key = CHECKOV_RISK_KEYS.get(check_id, check_id)
+        key = f"{risk_key}:{resource}"
 
         add_finding(
             key,
@@ -222,23 +312,34 @@ for result in opa_results:
                 description = message
 
             # Identify public SSH vulnerabilities
-            ssh_match = re.fullmatch(
-                r"(\S+) exposes SSH to the internet",
-                description,
-                re.IGNORECASE
-            )
+            risk_key = get_opa_risk_key(description)
 
-            if ssh_match:
-                resource = ssh_match.group(1)
+            RESOURCE_TYPES = {
+                "PUBLIC_SSH": "aws_security_group",
+                "PUBLIC_RDP": "aws_security_group",
+                "EBS_ENCRYPTION": "aws_ebs_volume",
+                "RDS_ENCRYPTION": "aws_db_instance",
+                "PUBLIC_RDS": "aws_db_instance",
+                "PUBLIC_S3": "aws_s3_bucket",
+                "CLOUDTRAIL_LOGGING": "aws_cloudtrail",
+                "S3_VERSIONING": "aws_s3_bucket_versioning",
+            }
 
-                if not resource.startswith("aws_security_group."):
-                    resource = f"aws_security_group.{resource}"
+            resource = description.split()[0].strip('"')
 
-                # Same key used by Checkov CKV_AWS_24
-                key = f"PUBLIC_SSH:{resource}"
+            if risk_key in RESOURCE_TYPES:
+                if "." not in resource:
+                    resource = f"{RESOURCE_TYPES[risk_key]}.{resource}"
 
-            else:
-                key = f"OPA:{message}"
+            elif "exposes database port" in description.lower():
+                resource = f"aws_security_group.{resource}"
+                risk_key = f"PUBLIC_DB_{description.split()[-1]}"
+
+            elif "allows unrestricted inbound traffic" in description.lower():
+                resource = f"aws_security_group.{resource}"
+                risk_key = "PUBLIC_ALL_PORTS"
+
+            key = f"{risk_key}:{resource}"
 
             add_finding(
                 key,

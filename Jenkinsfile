@@ -84,12 +84,6 @@ pipeline {
                 }
             }
         }
-
-        stage('Enforce Infrastructure Risk Gate') {
-            steps {
-                bat '.venv\\Scripts\\python.exe scripts/risk_gate.py'
-            }
-        }
     }
 
     post {

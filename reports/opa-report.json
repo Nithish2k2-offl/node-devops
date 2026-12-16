@@ -4,7 +4,7 @@
       "expressions": [
         {
           "value": [
-            "CRITICAL: web exposes SSH to the internet"
+            "MEDIUM: risk_test has S3 versioning disabled"
           ],
           "text": "data.security.deny",
           "location": {

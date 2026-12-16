@@ -1,33 +1,174 @@
 {
-  "risk_score": 70,
-  "raw_risk_score": 70,
-  "risk_level": "HIGH",
-  "total_findings": 10,
+  "risk_score": 100,
+  "raw_risk_score": 249,
+  "risk_level": "CRITICAL",
+  "total_findings": 33,
   "severity_summary": {
-    "CRITICAL": 1,
-    "HIGH": 0,
-    "MEDIUM": 9,
-    "LOW": 0
+    "CRITICAL": 3,
+    "HIGH": 3,
+    "MEDIUM": 25,
+    "LOW": 2
   },
   "findings": [
     {
       "resource": "aws_security_group.web",
       "severity": "CRITICAL",
       "messages": [
-        "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
-        "CRITICAL: web exposes SSH to the internet"
+        "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
       ],
       "sources": [
-        "Checkov",
-        "OPA"
+        "Checkov"
       ],
       "risk_points": 25
     },
     {
-      "resource": "aws_security_group.web",
+      "resource": "aws_security_group.risk_test",
+      "severity": "CRITICAL",
+      "messages": [
+        "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 25
+    },
+    {
+      "resource": "aws_security_group.risk_test",
+      "severity": "CRITICAL",
+      "messages": [
+        "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 25
+    },
+    {
+      "resource": "aws_ebs_volume.risk_test",
+      "severity": "HIGH",
+      "messages": [
+        "Ensure all data stored in the EBS is securely encrypted"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 15
+    },
+    {
+      "resource": "aws_s3_bucket.test",
+      "severity": "HIGH",
+      "messages": [
+        "Ensure that S3 bucket has a Public Access block"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 15
+    },
+    {
+      "resource": "aws_s3_bucket.risk_test",
+      "severity": "HIGH",
+      "messages": [
+        "Ensure that S3 bucket has a Public Access block"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 15
+    },
+    {
+      "resource": "aws_ebs_volume.risk_test",
       "severity": "MEDIUM",
       "messages": [
-        "Ensure every security group and rule has a description"
+        "Ensure EBS Volume is encrypted by KMS using a customer managed Key (CMK)"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_iam_policy.excessive_permissions",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_iam_policy.excessive_permissions",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure IAM policies does not allow credentials exposure"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_iam_policy.excessive_permissions",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure IAM policies does not allow data exfiltration"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_iam_policy.excessive_permissions",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_iam_policy.excessive_permissions",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure IAM policies does not allow privilege escalation"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_iam_policy.excessive_permissions",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure no IAM policies documents allow \"*\" as a statement's actions"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_iam_policy.excessive_permissions",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_iam_policy.excessive_permissions",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure IAM policies does not allow write access without constraints"
       ],
       "sources": [
         "Checkov"
@@ -46,21 +187,10 @@
       "risk_points": 5
     },
     {
-      "resource": "aws_s3_bucket.test",
+      "resource": "aws_s3_bucket.risk_test",
       "severity": "MEDIUM",
       "messages": [
-        "Ensure that S3 bucket has a Public Access block"
-      ],
-      "sources": [
-        "Checkov"
-      ],
-      "risk_points": 5
-    },
-    {
-      "resource": "aws_s3_bucket.test",
-      "severity": "MEDIUM",
-      "messages": [
-        "Ensure that an S3 bucket has a lifecycle configuration"
+        "Ensure S3 buckets should have event notifications enabled"
       ],
       "sources": [
         "Checkov"
@@ -79,7 +209,51 @@
       "risk_points": 5
     },
     {
+      "resource": "aws_security_group.risk_test",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure that Security Groups are attached to another resource"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
       "resource": "aws_s3_bucket.test",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure that S3 buckets are encrypted with KMS by default"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_s3_bucket.risk_test",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure that S3 buckets are encrypted with KMS by default"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_s3_bucket.test",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure the S3 bucket has access logging enabled"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_s3_bucket.risk_test",
       "severity": "MEDIUM",
       "messages": [
         "Ensure the S3 bucket has access logging enabled"
@@ -101,6 +275,39 @@
       "risk_points": 5
     },
     {
+      "resource": "aws_s3_bucket.risk_test",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure that S3 bucket has cross-region replication enabled"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_s3_bucket.test",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure that an S3 bucket has a lifecycle configuration"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_s3_bucket.risk_test",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure that an S3 bucket has a lifecycle configuration"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
       "resource": "aws_s3_bucket.test",
       "severity": "MEDIUM",
       "messages": [
@@ -112,15 +319,59 @@
       "risk_points": 5
     },
     {
-      "resource": "aws_s3_bucket.test",
+      "resource": "aws_s3_bucket.risk_test",
       "severity": "MEDIUM",
       "messages": [
-        "Ensure that S3 buckets are encrypted with KMS by default"
+        "Ensure all data stored in the S3 bucket have versioning enabled"
       ],
       "sources": [
         "Checkov"
       ],
       "risk_points": 5
+    },
+    {
+      "resource": "aws_iam_policy.excessive_permissions",
+      "severity": "MEDIUM",
+      "messages": [
+        "Ensure AWS IAM policy does not allow full IAM privileges"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_s3_bucket_versioning.risk_test",
+      "severity": "MEDIUM",
+      "messages": [
+        "MEDIUM: risk_test has S3 versioning disabled"
+      ],
+      "sources": [
+        "OPA"
+      ],
+      "risk_points": 5
+    },
+    {
+      "resource": "aws_security_group.web",
+      "severity": "LOW",
+      "messages": [
+        "Ensure every security group and rule has a description"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 2
+    },
+    {
+      "resource": "aws_security_group.risk_test",
+      "severity": "LOW",
+      "messages": [
+        "Ensure every security group and rule has a description"
+      ],
+      "sources": [
+        "Checkov"
+      ],
+      "risk_points": 2
     }
   ]
 }
