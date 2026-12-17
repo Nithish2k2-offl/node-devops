@@ -267,7 +267,7 @@ opa_data = run_json([
     opa_executable,
     "eval",
     "-d", "policies/security.rego",
-    "-i", "terraform-input.json",
+    "-i", "reports/terraform-input.json",
     "--format", "json",
     "data.security.deny"
 ])
